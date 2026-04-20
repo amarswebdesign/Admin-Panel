@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jai Club Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#050505;
+    --card:#0f0f10;
+    --border:#1c1c1f;
+    --text:#e6e6e6;
+    --sub:#888;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:var(--bg);
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* CARD */
+.card{
+    width:92%;
+    max-width:360px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+    text-align:center;
+}
+
+/* COMMON */
+.logo{width:50px;margin-bottom:8px;}
+.title{font-size:16px;font-weight:600;margin-bottom:14px;}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:#0b0b0c;
+    color:var(--text);
+    font-size:13px;
+    margin-top:10px;
+}
+button{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#fff;
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+}
+.status{margin-top:10px;font-size:12px;color:var(--sub);}
+
+/* HIDE */
+.screen{display:none;}
+.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+    <img class="logo" src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <div class="title">Enter UTR Number</div>
+
+    <input id="utr" placeholder="Enter UTR">
+    <button onclick="startCheck()">Continue</button>
+
+    <div class="status" id="status"></div>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+    <img class="logo" src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <div class="title">Enter Jai Club UID</div>
+
+    <input id="uid" placeholder="Enter UID">
+    <button onclick="go3()">Next</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen">
+    <img class="logo" src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <div class="title">Enter Period Number</div>
+
+    <input id="period" placeholder="Enter Period">
+    <button onclick="result()">Get Result</button>
+
+    <div class="status" id="result"></div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function startCheck(){
+    let v=document.getElementById("utr").value.trim();
+    let s=document.getElementById("status");
+
+    if(!/^[0-9]{10,18}$/.test(v)){
+        s.innerText="Invalid UTR";
+        s.style.color="red";
+        return;
+    }
+
+    let time=600; // 10 min
+    s.style.color="#aaa";
+
+    let interval=setInterval(()=>{
+        let m=Math.floor(time/60);
+        let sec=time%60;
+        s.innerText="Checking... "+m+":"+sec.toString().padStart(2,'0');
+        time--;
+
+        if(time<0){
+            clearInterval(interval);
+            show("s2");
+        }
+    },1000);
+}
+
+function go3(){
+    let uid=document.getElementById("uid").value.trim();
+    if(uid===""){
+        alert("Enter UID");
+        return;
+    }
+    show("s3");
+}
+
+function result(){
+    let arr=["BIG","SMALL"];
+    let r=arr[Math.floor(Math.random()*arr.length)];
+    let el=document.getElementById("result");
+
+    el.innerText="Result: "+r;
+    el.style.color="#4caf50";
+}
+</script>
+
+</body>
+</html>
